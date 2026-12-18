@@ -109,6 +109,8 @@ body.touch .pills small,body.touch .ab small{font-size:6px}
 .opt:focus-visible{outline:2px solid #2d3a8c;outline-offset:2px}
 .opt:active{transform:translateY(1px)}
 body:not(.touch) .pad{display:none}
+.vslink{font-family:var(--f-dot);font-size:14px;color:var(--lcd0);background:var(--lcd3);padding:6px 14px;text-decoration:none;border-radius:2px;line-height:1.4}
+.vslink:focus-visible{outline:2px solid #2d3a8c;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -478,7 +480,7 @@ document.querySelectorAll('.pad button').forEach(b=>{
   b.addEventListener('contextmenu',e=>e.preventDefault());
 });
 const ov=document.getElementById('overlay');
-ov.addEventListener('click',()=>press('start'));
+ov.addEventListener('click',e=>{if(e.target.closest('a'))return;press('start')});
 ov.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();e.stopPropagation();press('start')}});
 addEventListener('blur',()=>{if(state==='play')togglePause()});
 
@@ -563,7 +565,7 @@ function overlay(){
   const st=state==='play'?'':state;
   ov.hidden=!st;
   const tap=document.body.classList.contains('touch')?'按 START':'按 Enter';
-  if(st==='title')ov.innerHTML=`<h1>俄羅斯方塊</h1><p>每消 10 行升一級<br>音樂會跟著加快</p><p class="blink">${tap} 開始</p>`;
+  if(st==='title')ov.innerHTML=`<h1>俄羅斯方塊</h1><p>每消 10 行升一級<br>音樂會跟著加快</p><p class="blink">${tap} 開始</p><a class="vslink" href="versus.html${location.hash}">雙人對戰 ▶</a>`;
   if(st==='pause')ov.innerHTML=`<span class="big">PAUSE</span><p>${tap} 繼續</p>`;
   if(st==='over')ov.innerHTML=`<span class="big">GAME<br>OVER</span><p>分數 ${score}<br>消除 ${lines} 行</p><p class="blink">${tap} 再玩一次</p>`;
   $('led').classList.toggle('on',state==='play'||state==='pause');
